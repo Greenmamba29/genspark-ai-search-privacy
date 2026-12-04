@@ -181,7 +181,7 @@ app.post('/api/search', async (req, res) => {
 
     const totalProcessingTime = Date.now() - startTime;
 
-    res.json({
+    return res.json({
       results: formattedResults,
       totalResults: searchResult.totalResults,
       processingTime: totalProcessingTime,
@@ -197,7 +197,7 @@ app.post('/api/search', async (req, res) => {
 
   } catch (error) {
     console.error('Search error:', error);
-    res.status(500).json({
+    return res.status(500).json({
       success: false,
       error: 'Search failed',
       message: error instanceof Error ? error.message : 'Unknown error'
